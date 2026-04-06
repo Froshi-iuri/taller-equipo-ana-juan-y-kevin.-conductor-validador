@@ -1,0 +1,28 @@
+#bus{
+    width: 100%;
+    border: 1px solid black;
+    background-color: rgb(189, 189, 189);
+    text-align: center;
+}
+
+#chairsgeneral{
+    width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+#chairsLeft, #chairsRight{
+    width: 10%;
+    padding: 5%;
+    background-color: bisque;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.chairs{
+    width: 100%;
+    height: 40px;
+    background-color: white;
+}

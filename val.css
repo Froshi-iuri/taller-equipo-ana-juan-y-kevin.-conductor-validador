@@ -1,0 +1,30 @@
+body{
+    display: flex;
+    justify-content: center;
+}
+
+#bus{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4%;
+    border: 1px solid black;
+    width: 50%;
+}
+
+.chairs{
+    width: 100%;
+    height: 70px;
+    border: 1px solid black;
+    margin: 10px;
+}
+
+#blockchair{
+    display: flex;
+    justify-content: space-between;
+    width: 60%;
+}
+
+.block1chair, .block2chair{
+    width: 40%;
+}

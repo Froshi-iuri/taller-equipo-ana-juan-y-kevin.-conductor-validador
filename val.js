@@ -1,36 +1,50 @@
-const peopleCorrect = [
-    { nombre: "juan", chair: "chair1" },
-    { nombre: "ana", chair: "chair2" },
-    { nombre: "froshi", chair: "chair3" },
-    { nombre: "iuri", chair: "chair4" },
-    { nombre: "kevin", chair: "chair5" },
-    { nombre: "liuriv", chair: "chair6" },
-    { nombre: "grily", chair: "chair7" },
-    { nombre: "victor", chair: "chair8" },
-    { nombre: "patricio", chair: "chair9" },
-    { nombre: "pablo", chair: "chair10" },
-    { nombre: "andres", chair: "chair11" },
-    { nombre: "camilo", chair: "chair12" }
-];
+let form = document.getElementById("form");
+let inputForm = document.getElementById("inputForm");
 
 let enter = document.getElementById("enter");
+let inputValidacion = document.getElementById("input");
+
+let allChairs = document.querySelectorAll(".chairs");
+let peopleCorrect = [];
+//let peopleCorrect = JSON.parse(localStorage.getItem("pasajerosGuardados")) || []; // si se necesita memoria al recargar la página, remplace la linea 8 por este código
+form.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    let nuevoNombre = inputForm.value.toLowerCase().trim();
+
+    if (nuevoNombre === "") {
+        alert("Por favor ingrese un nombre válido.");
+        return;
+    }
+    let numeroSilla = peopleCorrect.length + 1;
+
+    if (numeroSilla > 12) {
+        alert("El bus ya está lleno, no hay más sillas.");
+        return;
+    }
+    let nuevoPasajero = {
+        nombre: nuevoNombre,
+        chair: "chair" + numeroSilla
+    };
+    peopleCorrect.push(nuevoPasajero);
+    let datosEmpaquetados = JSON.stringify(peopleCorrect);
+
+    localStorage.setItem("pasajerosGuardados", datosEmpaquetados);
+    inputForm.value = "";
+});
 
 enter.addEventListener("click", () => {
-    let input = document.getElementById("input").value.toLowerCase().trim();
-    
+    let input = inputValidacion.value.toLowerCase().trim();
     let personFound = peopleCorrect.find(p => p.nombre === input);
-    console.log(personFound);
-    
-    let allChairs = document.querySelectorAll(".chairs");
-
+        
     if (personFound) {        
-        const targetChair = document.getElementById(personFound.chair);
+        let targetChair = document.getElementById(personFound.chair);
         targetChair.style.backgroundColor = "green";
-
-    } else {
+    } 
+    else {
         allChairs.forEach(c => {
             if(c.style.backgroundColor !== "green"){
-                c.style.backgroundColor = "red"
+                c.style.backgroundColor = "red";
             }
         });
     }
